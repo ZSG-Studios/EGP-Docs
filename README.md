@@ -1,6 +1,14 @@
-# Godot Engine documentation
+# Enhanced Godot Project documentation
 
-This repository contains the source files of [Godot Engine](https://godotengine.org)'s documentation, in reStructuredText markup language (reST).
+This is the documentation fork for [Enhanced Godot Project (EGP)](https://github.com/ZSG-Studios/EnhancedGodotProject).
+Start with the [EGP overview](egp/overview.rst) and [getting-started guide](egp/getting_started.rst)
+for the supported setup, workspace modules, and differences from upstream Godot.
+
+## Upstream Godot manual
+
+This fork includes the [upstream Godot Engine documentation](https://github.com/godotengine/godot-docs)
+in reStructuredText (reST). Upstream chapters describe Godot Engine and may
+include features or platforms outside the EGP build.
 
 They are meant to be parsed with the [Sphinx](https://www.sphinx-doc.org/) documentation builder to build the HTML documentation on [Godot's website](https://docs.godotengine.org).
 

@@ -1,7 +1,11 @@
 :allow_comments: False
 
-Godot Docs – *master* branch
-============================
+Enhanced Godot Project documentation
+====================================
+
+Start with the :doc:`EGP overview <egp/overview>` for the fork's systems and
+workspace layout. Use :doc:`egp/getting_started` to install and verify the
+Windows development setup.
 
 .. only:: not i18n
 
@@ -25,7 +29,7 @@ Godot Docs – *master* branch
             other engine versions using the "Read the Docs" panel at the bottom
             of the sidebar.
 
-Welcome to the official documentation of `Godot Engine <https://godotengine.org>`__,
+The upstream chapters come from the official documentation of `Godot Engine <https://godotengine.org>`__,
 the free and open source community-driven 2D and 3D game engine! If you are new
 to this documentation, we recommend that you read the
 :ref:`introduction page <doc_about_intro>` to get an overview of what this
@@ -139,6 +143,13 @@ the ``GodotEngine.epub`` file in an e-book reader application.
 
 .. Below is the main table-of-content tree of the documentation website.
    It is hidden on the page itself, but it makes up the sidebar for navigation.
+
+.. toctree::
+   :hidden:
+   :maxdepth: 2
+   :caption: Enhanced Godot Project
+
+   egp/overview
 
 .. toctree::
    :hidden:
