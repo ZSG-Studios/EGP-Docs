@@ -1,17 +1,17 @@
 Getting started with EGP
 ========================
 
-EGP uses the workspace's pinned xmake 3.1.3 entrypoint for first-party
-engine, matching C# SDK, addon, validation and package work. It requires .NET 10
-and a native desktop toolchain. Linux uses Vulkan; Windows uses Direct3D 12.
-CMake and Ninja are retained as third-party backend prerequisites. First-party
-SCons, CMake, Make and Rake graphs are retired.
+Use the matching workspace Godot 4.8 Mono editor/C# SDK, private .NET SDK
+11.0.100/runtime 11.0.0 and net11.0 packages with pinned xmake. Windows builds require the x64 Visual Studio tools/Windows SDK and
+Python/zstandard. CMake/Ninja are vendor-only backend tools. Windows x64 and
+Linux x86_64 use Vulkan and Forward+ only. Select exact matching, qualified
+editor/SDK/addon receipts; build and runtime acceptance remain distinct.
 
 Fetch the workspace sources
 ---------------------------
 
 Clone the `workspace repository <https://github.com/ZSG-Studios/EnhancedGodotProject>`__
-and run the public bootstrap from its root in PowerShell.
+and run the bootstrap from its root.
 
 .. code-block:: powershell
 
@@ -20,61 +20,52 @@ and run the public bootstrap from its root in PowerShell.
 
 ``-Plan`` prints the selected repositories and revisions. ``-AvailableOnly``
 fetches the configured pins that are ready. Add ``-IncludeReference`` to fetch
-the documentation and website checkouts. Preserve the committed root and nested
-submodule pins; do not substitute moving upstream branch heads.
+the documentation and website source checkouts.
 
-Check the `module registry <https://github.com/ZSG-Studios/EnhancedGodotProject/blob/main/MODULES.md>`__
-and `build guide <https://github.com/ZSG-Studios/EnhancedGodotProject/blob/main/README.md>`__
-for the selected source revisions, exact tool/package requirements and remaining
-qualification gates. The registry describes source selection; physical artifact
-receipts establish compatibility and platform acceptance separately.
+Check the `module registry <https://github.com/ZSG-Studios/EnhancedGodotProject/blob/HEAD/MODULES.md>`__
+for the current EGP build pins before building. A fresh checkout needs the
+matching EGP engine and native module sources. Follow the
+`project build guide <https://github.com/ZSG-Studios/EnhancedGodotProject/blob/HEAD/egp-project/README.md>`__
+for matching source and tool requirements. Build ``egp-editor`` for a matching
+generated editor/GodotSharp bundle; use its verified receipt for actual paths,
+not the retired ``egp-engine/bin`` output convention.
 
-Build a matching editor and addons
+Install and launch Signal Recovery
 ----------------------------------
 
-Use an isolated configuration and output namespace under ``.egp-data``. With the
-pinned xmake executable available, an explicit Linux editor configuration starts
-from the workspace root:
+In the assigned native Windows workspace on the configured build server, select isolated
+xmake configuration/global caches under ``.egp-data/cache/xmake`` and build the
+required generated profile. New server builds use all 32 logical CPUs and
+OS-available RAM without application caps or memory-based compiler throttling:
 
-.. code-block:: bash
+.. code-block:: powershell
 
-   export DOTNET_CLI_TELEMETRY_OPTOUT=1
-   export XMAKE_CONFIGDIR="$PWD/.egp-data/cache/xmake/editor-linux"
-   export XMAKE_GLOBALDIR="$PWD/.egp-data/cache/xmake/global"
-   export NUGET_PACKAGES="$PWD/.egp-data/cache/nuget/packages"
-   xmake f -p linux -a x86_64 -m debug --egp_engine_target=editor --egp_graphics=vulkan --egp_mono=y
-   xmake build -j "$(getconf _NPROCESSORS_ONLN)" egp-editor
-   xmake build -j "$(getconf _NPROCESSORS_ONLN)" egp-base
-   xmake build egp-addon-bindings
+   $env:XMAKE_CONFIGDIR = "$PWD/.egp-data/config/windows-debug"
+   $env:XMAKE_GLOBALDIR = "$PWD/.egp-data/cache/xmake/global"
+   xmake f -p windows -a x64 -m debug -o "$PWD/.egp-data/work/windows-debug/build" --egp_graphics=vulkan --egp_generated_root="$PWD/.egp-data/work/windows-debug/.egp-data"
+   xmake build -j32 egp-editor
+   xmake build -j32 egp-base
+   xmake build -j32 egp-project
 
-Use the native host's available cores with measured memory admission; reduce
-concurrency only when the actual memory budget requires it. Do not copy the
-Linux job count or configuration onto a different host. Windows builds use
-``-p windows -a x64 --egp_graphics=d3d12`` with x64 Visual Studio C++ tools and
-the matching Windows SDK.
+These commands do not install into or import a live game. The default addon
+prefix is ``.egp-data/build/xmake/<platform>/x86_64/<mode>/install/project/addons``;
+``egp-project`` prepares an isolated managed consumer. The owning project
+coordinator separately approves physical-copy/hash and consumer checks before
+activation. All Windows and Linux compilation and headless/import/CPU/network
+tests run on the configured build server: Windows uses native NTFS workspaces, Linux uses
+Fedora WSL2 ext4. Physical Windows GPU tests alone run on the assigned Windows GPU host;
+physical Linux GPU tests run on the assigned Linux GPU host. Neither GPU host compiles
+or runs standalone headless tests. Preserve live sessions and use immutable
+hash-qualified artifacts with the assigned GPU guards. Windows editor-mode
+import needs a suitable scheduled server runner;
+headless editor initialization may open sockets. Unsupported/all-addon/platform
+and actual game/GPU/runtime gates are not cleared by build routing.
 
-``egp-editor`` composes the native editor and matching GodotSharp bundle.
-``egp-base`` builds the required addons into an isolated prefix. A bare engine
-binary, a version string, or a populated output folder does not establish that
-an editor, SDK and addon set match. Select immutable physical artifacts using
-the producer, bundle and prefix receipts; do not install into a live game by
-default or replace loaded binaries.
+After an activation handoff, use the matching qualified generated bundle editor.
+Open the game project in the matching editor and press **F5** to launch
+Signal Recovery. See the
+`validation guide <https://github.com/ZSG-Studios/EnhancedGodotProject/blob/HEAD/egp-validation/README.md>`__
+for fixtures and headless checks in a separately staged project.
 
-Test the selected candidate
-----------------------------
-
-The root graph exposes ``egp-native-tests``, ``egp-validation``,
-``egp-project-import`` and ``egp-sdk-source-generator-tests`` as explicit targets.
-Use the build guide and each target's input contract for the selected candidate;
-compilation, headless checks, GPU rendering, exports and packaged runtime are
-separate acceptance gates. Historical results do not qualify newly merged
-sources or another platform.
-
-Keep Linux builds and tests on Linux. Windows compilation and headless
-CPU/import/network/internal/managed/package checks run on an eligible isolated
-Windows Server runner. The Windows desktop GPU host receives immutable
-server-built binaries and helpers for graphics validation only; it must not
-compile or run CPU/network fallback tests. Preserve socket-free, NoFocus and
-strict exact-target cleanup rules for desktop GPU checks.
-
-See :doc:`overview` for the workspace layout and differences from upstream Godot.
+See :doc:`overview` for the workspace layout and the differences from upstream
+Godot.

@@ -3,6 +3,11 @@
 This is the documentation fork for [Enhanced Godot Project (EGP)](https://github.com/ZSG-Studios/EnhancedGodotProject).
 Start with the [EGP overview](egp/overview.rst) and [getting-started guide](egp/getting_started.rst)
 for the supported setup, workspace modules, and differences from upstream Godot.
+EGP supports Windows x64 and Linux x86_64 with Vulkan and Forward+ only,
+Godot 4.8 Mono and private .NET SDK 11.0.100/runtime 11.0.0 with net11.0
+packages. Dummy rendering is reserved for headless/server
+tests. Upstream pages about other renderers, platforms or GDScript describe
+upstream Godot; they do not enable those features in EGP.
 
 ## Upstream Godot manual
 
@@ -12,19 +17,55 @@ include features or platforms outside the EGP build.
 
 They are meant to be parsed with the [Sphinx](https://www.sphinx-doc.org/) documentation builder to build the HTML documentation on [Godot's website](https://docs.godotengine.org).
 
-## Download for offline use
+## Build with xmake on the build server
 
-To browse the documentation offline, you can download an HTML copy (updated every Monday):
-[stable](https://nightly.link/godotengine/godot-docs/workflows/build_offline_docs/master/godot-docs-html-stable.zip),
-[latest](https://nightly.link/godotengine/godot-docs/workflows/build_offline_docs/master/godot-docs-html-master.zip),
-[3.6](https://nightly.link/godotengine/godot-docs/workflows/build_offline_docs/master/godot-docs-html-3.6.zip). Extract
-the ZIP archive then open the top-level `index.html` in a web browser.
+Use the matching EnhancedGodotProject integration workspace and its isolated
+xmake executable. Install the existing `requirements.txt` in an isolated Python
+environment; retain its dependency versions. Run from the assigned integration
+root on the configured build server: native Windows NTFS workspaces or Linux Fedora WSL2 ext4.
+New server builds use all 32 logical CPUs and OS-available RAM without application
+caps or memory-based compiler throttling. Preserve active runs and their outputs:
 
-For mobile devices or e-readers, you can also download an ePub copy (updated every Monday):
-[stable](https://nightly.link/godotengine/godot-docs/workflows/build_offline_docs/master/godot-docs-epub-stable.zip),
-[latest](https://nightly.link/godotengine/godot-docs/workflows/build_offline_docs/master/godot-docs-epub-master.zip),
-[3.6](https://nightly.link/godotengine/godot-docs/workflows/build_offline_docs/master/godot-docs-epub-3.6.zip). Extract
-the ZIP archive then open the `GodotEngine.epub` file in an e-book reader application.
+```text
+xmake f -o .egp-data/work/docs/build --egp_docs_builder=html --egp_sphinx=<isolated-sphinx-build>
+xmake build -j32 egp-docs
+```
+
+Set `XMAKE_CONFIGDIR` and `XMAKE_GLOBALDIR` to separate directories under the
+workspace `.egp-data/cache/xmake` before configuring. Output defaults to
+`.egp-data/build/xmake/<platform>/<arch>/<mode>/docs/<builder>`.
+The former source Makefile and Windows make.bat have been replaced by this target.
+
+`egp_docs_builder` accepts Sphinx Make-mode builders, including `help`, `clean`,
+`dummy`, `html`, `epub`, `gettext`, `latex` and `latexpdf`. Sphinx-generated LaTeX
+compiler/Make inputs remain external tool outputs. PDF builders need their usual
+external TeX tools. Link checking accesses remote sites; select it explicitly.
+`gettext` retains the `i18n` tag and writes catalogs under generated output;
+external localization consumers must select that output rather than `../sphinx/templates`.
+
+| Previous input | xmake option or retained environment input |
+| --- | --- |
+| `SPHINXBUILD` | `egp_sphinx` executable, or `SPHINXBUILD` command including prefix arguments |
+| `SPHINXSOURCEDIR` | `egp_docs_source`, or the environment path relative to this docs checkout |
+| `SPHINXBUILDDIR` | `egp_docs_output`, or the environment path; must remain under workspace `.egp-data` |
+| `SPHINXOPTS`, `O` | `egp_docs_options` / `SPHINXOPTS`, plus `O`; preserve quoted arguments |
+| `FILELIST` | `egp_docs_files` / `FILELIST`; source-relative selected files |
+| `SPHINXPAPER` | `egp_docs_paper` / `SPHINXPAPER`, `a4` or `letter` |
+| Warnings as errors | `egp_docs_werror=y` |
+
+Doctrees and compiler caches stay under `.egp-data/cache/xmake/docs`.
+Explicit warning-file/doctree paths must also stay under `.egp-data`.
+See the [migration guide](../egp-tools/xmake/docs/migration.md) for matching
+workspace revisions, platform setup and acceptance limits.
+
+## Offline use
+
+Build the matching EGP manual on the configured build server with `xmake build -j32 egp-docs` and browse
+the generated HTML under the selected `.egp-data` output. This keeps the manual
+paired with its source revision. Upstream Godot manuals and downloadable
+archives describe upstream versions and may include platforms, renderers and
+languages that EGP deliberately does not ship; they are reference material, not
+an EGP engine or template download.
 
 ## Theming
 
