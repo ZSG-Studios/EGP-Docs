@@ -3,7 +3,7 @@ Enhanced Godot Project
 
 Enhanced Godot Project (EGP) is a Godot 4.8 Mono fork and a C# game workspace.
 The supported platforms are Windows x64 and Linux x86_64, using Vulkan only.
-The workspace uses private .NET SDK 11.0.100/runtime 11.0.0 with net11.0
+The workspace uses private .NET SDK 11.0.101/runtime 11.0.1 with net11.0
 packages and the Forward+ renderer. The dummy renderer is
 reserved for headless/server tests; no Direct3D, Metal or OpenGL product is supported. Friflo ECS owns gameplay
 simulation state. Box2D and Box3D provide physics, with BoxLN coordinating

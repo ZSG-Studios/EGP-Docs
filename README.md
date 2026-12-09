@@ -4,7 +4,7 @@ This is the documentation fork for [Enhanced Godot Project (EGP)](https://github
 Start with the [EGP overview](egp/overview.rst) and [getting-started guide](egp/getting_started.rst)
 for the supported setup, workspace modules, and differences from upstream Godot.
 EGP supports Windows x64 and Linux x86_64 with Vulkan and Forward+ only,
-Godot 4.8 Mono and private .NET SDK 11.0.100/runtime 11.0.0 with net11.0
+Godot 4.8 Mono and private .NET SDK 11.0.101/runtime 11.0.1 with net11.0
 packages. Dummy rendering is reserved for headless/server
 tests. Upstream pages about other renderers, platforms or GDScript describe
 upstream Godot; they do not enable those features in EGP.
