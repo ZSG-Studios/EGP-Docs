@@ -72,7 +72,7 @@ external localization consumers must select that output rather than `../sphinx/t
 
 Doctrees and compiler caches stay under `.egp-data/cache/xmake/docs`.
 Explicit warning-file/doctree paths must also stay under `.egp-data`.
-See the [migration guide](../egp-tools/xmake/docs/migration.md) for matching
+See the [migration guide](https://github.com/ZSG-Studios/EnhancedGodotProject/blob/main/egp-tools/xmake/docs/migration.md) for matching
 workspace revisions, platform setup and acceptance limits.
 
 ## Offline use

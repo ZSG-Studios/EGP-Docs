@@ -48,7 +48,7 @@ OS-available RAM without application caps or memory-based compiler throttling:
    xmake build -j32 egp-project
 
 These commands do not install into or import a live game. The default addon
-prefix is ``.egp-data/build/xmake/<platform>/x86_64/<mode>/install/project/addons``;
+prefix is ``.egp-data/build/xmake/<platform>/<arch>/<mode>/install/project/addons``;
 ``egp-project`` prepares an isolated managed consumer. The owning project
 coordinator separately approves physical-copy/hash and consumer checks before
 activation. All Windows and Linux compilation and headless/import/CPU/network
