@@ -9,6 +9,23 @@ packages. Dummy rendering is reserved for headless/server
 tests. Upstream pages about other renderers, platforms or GDScript describe
 upstream Godot; they do not enable those features in EGP.
 
+## EGP 0.1
+
+EGP 0.1 provides:
+- Godot 4.8 Mono with CLR 11 / .NET 11
+- Vulkan Forward+ (including SDFGI) on Windows x64 and Linux x86_64
+- the EGP addons: Box2D and Box3D physics, LimboAI, Opus, LiteNet, Friflo ECS, BoxLN rollback, and the optional Glaze, FastNoise2, GPUI and DuckDB (Windows only)
+- the matching SDK NuGet packages
+
+Install steps are in the [0.1 quick start](https://github.com/ZSG-Studios/EnhancedGodotProject#release-01-quick-start).
+
+Documentation contributions follow the EGP [contributing guide](https://github.com/ZSG-Studios/EnhancedGodotProject/blob/main/CONTRIBUTING.md) and [AI policy](https://github.com/ZSG-Studios/EnhancedGodotProject/blob/main/AI-POLICY.md):
+- AI tools may write and propose changes.
+- Every AI-assisted commit must be useful and disclosed.
+- A human maintainer reviews every line before merge.
+
+This fork tracks godot-docs `master` under EGP's [upstream sync policy](https://github.com/ZSG-Studios/EnhancedGodotProject/blob/main/UPSTREAM-SYNC.md). EGP-specific pages live in `egp/`.
+
 ## Upstream Godot manual
 
 This fork includes the [upstream Godot Engine documentation](https://github.com/godotengine/godot-docs)
