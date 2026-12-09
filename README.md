@@ -14,7 +14,7 @@ upstream Godot; they do not enable those features in EGP.
 EGP 0.1 provides:
 - Godot 4.8 Mono with CLR 11 / .NET 11
 - Vulkan Forward+ (including SDFGI) on Windows x64 and Linux x86_64
-- the EGP addons: Box2D and Box3D physics, LimboAI, Opus, LiteNet, Friflo ECS, BoxLN rollback, and the optional Glaze, FastNoise2, GPUI and DuckDB (Windows only)
+- the EGP addons: Box2D and Box3D physics, LimboAI, Opus, LiteNet, Friflo ECS, BoxLN rollback, and the optional Glaze and FastNoise2
 - the matching SDK NuGet packages
 
 Install steps are in the [0.1 quick start](https://github.com/ZSG-Studios/EnhancedGodotProject#release-01-quick-start).
