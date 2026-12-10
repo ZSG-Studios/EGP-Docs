@@ -55,8 +55,8 @@ What is included
    * - LiteNet
      - UDP networking and entity replication (``LiteNetTransport``,
        ``LiteNetTransportBridge``)
-     - LiteNetLib 2.1.5 ``aa6d03e5``; LiteEntitySystem 1.3.0 ``81d047aa``;
-       K4os.Compression.LZ4 1.3.8
+     - LiteNetLib 2.1.5 ``aa6d03e5``; LiteEntitySystem 1.3.0 ``81d047aa``
+       (with its RefMagic assembly and analyzer); K4os.Compression.LZ4 1.3.8
      - MIT; LiteEntitySystem is Apache-2.0
      - ``addons/gde_litenet``
    * - Opus
@@ -81,8 +81,9 @@ What is included
 
 Every native library also contains EGP-CPP (godot-cpp ``2600a49a``, MIT). The
 package holds the license text of each library under the ``licenses`` folder of
-its addon, the GNU license texts under ``LICENSES``, and
-``THIRD-PARTY-NOTICES.md``. ``addons/gde_shared`` holds the C# base wrapper the
+its addon (for Friflo ECS, beside the assemblies in
+``addons/gde_friflo_ecs/managed``), the GNU license texts under ``LICENSES``,
+and ``THIRD-PARTY-NOTICES.md``. ``addons/gde_shared`` holds the C# base wrapper the
 other C# sources use.
 
 The extensions have no pages in the class reference of this manual. Each addon
