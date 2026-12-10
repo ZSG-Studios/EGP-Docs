@@ -94,8 +94,11 @@ Installing the addon packages
 
 #. **Pick one package.** Take the package for your platform. Use the **debug**
    package with the editor and for debug exports. Use the **release** package
-   only for a release export. Do not extract both into one project: they use the
-   same file names.
+   only for a release export. No editor can load the release package, not even the
+   release build of the editor: it reports
+   ``No GDExtension library found for current OS and architecture`` for every
+   extension. Do not extract both packages into one project: they use the same
+   file names.
 #. **Extract it into the project root**, the folder that holds
    ``project.godot``, so that the package's ``addons`` folder becomes
    ``<project>/addons``.
@@ -134,7 +137,8 @@ If it does not work, the first sign is usually one of these:
   the import has not run yet, or the package does not match the editor: the
   release package in the editor, or the package of the other platform.
 
-  .. VERIFY-R8: the exact text of this editor error.
+  .. VERIFY-R8: confirmed on Linux for the release package in the editor. Still
+     to confirm: the text on Windows, and the text when the import has not run.
 
 * C# build errors saying a type or namespace does not exist (for example
   ``Friflo``, ``LiteNetLib``, ``Gde``). The ``.props`` imports are missing, or
