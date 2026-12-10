@@ -4,8 +4,8 @@ Getting started with EGP
 Use the matching workspace Godot 4.8 Mono editor/C# SDK, private .NET SDK
 11.0.101/runtime 11.0.1 and net11.0 packages with pinned xmake. Windows builds require the x64 Visual Studio tools/Windows SDK and
 Python/zstandard. CMake/Ninja are vendor-only backend tools. Windows x64 and
-Linux x86_64 use Vulkan and Forward+ only. Select exact matching, qualified
-editor/SDK/addon receipts; build and runtime acceptance remain distinct.
+Linux x86_64 use Vulkan and Forward+ only. Use an editor, SDK packages and addon
+package from the same build or release.
 
 Fetch the workspace sources
 ---------------------------
@@ -33,37 +33,30 @@ not the retired ``egp-engine/bin`` output convention.
 Install and launch Signal Recovery
 ----------------------------------
 
-In the assigned native Windows workspace on the configured build server, select isolated
-xmake configuration/global caches under ``.egp-data/cache/xmake`` and build the
-required generated profile. New server builds use all 32 logical CPUs and
-OS-available RAM without application caps or memory-based compiler throttling:
+From the workspace root on Windows, point xmake at configuration and cache
+folders under ``.egp-data`` and build the editor, the addons and the project.
+Set ``-j`` to the number of logical CPUs you want to use:
 
 .. code-block:: powershell
 
    $env:XMAKE_CONFIGDIR = "$PWD/.egp-data/config/windows-debug"
    $env:XMAKE_GLOBALDIR = "$PWD/.egp-data/cache/xmake/global"
    xmake f -p windows -a x64 -m debug -o "$PWD/.egp-data/work/windows-debug/build" --egp_graphics=vulkan --egp_generated_root="$PWD/.egp-data/work/windows-debug/.egp-data"
-   xmake build -j32 egp-editor
-   xmake build -j32 egp-base
-   xmake build -j32 egp-project
+   xmake build -j<n> egp-editor
+   xmake build -j<n> egp-base
+   xmake build -j<n> egp-project
 
-These commands do not install into or import a live game. The default addon
-prefix is ``.egp-data/build/xmake/<platform>/<arch>/<mode>/install/project/addons``;
-``egp-project`` prepares an isolated managed consumer. The owning project
-coordinator separately approves physical-copy/hash and consumer checks before
-activation. All Windows and Linux compilation and headless/import/CPU/network
-tests run on the configured build server: Windows uses native NTFS workspaces, Linux uses
-Fedora WSL2 ext4. Physical Windows GPU tests alone run on the assigned Windows GPU host;
-physical Linux GPU tests run on the assigned Linux GPU host. Neither GPU host compiles
-or runs standalone headless tests. Preserve live sessions and use immutable
-hash-qualified artifacts with the assigned GPU guards. Windows editor-mode
-import needs a suitable scheduled server runner;
-headless editor initialization may open sockets. Unsupported/all-addon/platform
-and actual game/GPU/runtime gates are not cleared by build routing.
+These commands do not install into your game project. The addons are installed
+to a prefix under the generated root given to ``xmake f``, and ``egp-project``
+prepares a separate consumer project there. ``egp-base`` builds Box2D, Box3D,
+Friflo ECS, LimboAI, LiteNet and Opus; build ``egp-addons-all`` for Glaze and
+FastNoise2 as well. On Linux, configure with ``-p linux -a x86_64``; the
+`workspace README <https://github.com/ZSG-Studios/EnhancedGodotProject/blob/HEAD/README.md>`__
+has the full Linux commands.
 
-After an activation handoff, use the matching qualified generated bundle editor.
-Open the game project in the matching editor and press **F5** to launch
-Signal Recovery. See the
+Open the game project in the editor you built and press **F5** to launch
+Signal Recovery. In 0.1 a human client can join the demo's authority only from
+the same host. See the
 `validation guide <https://github.com/ZSG-Studios/EnhancedGodotProject/blob/HEAD/egp-validation/README.md>`__
 for fixtures and headless checks in a separately staged project.
 
