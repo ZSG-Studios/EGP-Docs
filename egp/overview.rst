@@ -14,6 +14,7 @@ trees and state machines, and Opus encodes and decodes audio.
    :maxdepth: 1
 
    getting_started
+   extensions
 
 Workspace layout
 ----------------
