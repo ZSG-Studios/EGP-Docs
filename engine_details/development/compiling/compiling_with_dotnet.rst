@@ -8,7 +8,7 @@ Compiling with .NET
 Requirements
 ------------
 
-- `.NET SDK 10.0+ <https://dotnet.microsoft.com/download>`_
+- `.NET SDK 11.0.101 <https://dotnet.microsoft.com/download>`_ or a later 11.0 patch
 
   You can use ``dotnet --info`` to check which .NET SDK versions are installed.
 

@@ -43,7 +43,7 @@ version of Godot.
 
 Download and install the latest stable version of the SDK from the
 `.NET download page <https://dotnet.microsoft.com/download>`__.
-Godot 4.8 requires .NET 10 or later.
+This Godot 4.8 fork requires the .NET SDK 11.0.101 or a later 11.0 patch.
 
 .. important::
 

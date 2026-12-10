@@ -544,7 +544,7 @@ Scripting
 :ref:`C#: <doc_c_sharp>`
 
 - Packaged in a separate binary to keep file sizes and dependencies down.
-- Supports .NET 10 and higher.
+- Requires .NET 11 (SDK 11.0.101 or a later 11.0 patch).
 
    - Full support for the C# 14.0 syntax and features.
 

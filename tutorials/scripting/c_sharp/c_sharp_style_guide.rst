@@ -21,7 +21,7 @@ Language specification
 ----------------------
 
 Godot currently uses **C# version 14.0** in its engine and example source code,
-as this is the version supported by .NET 10.0 (the current baseline requirement).
+as this is the language version its projects pin while targeting .NET 11.0 (the current baseline requirement).
 So, before we move to a newer version, care must be taken to avoid mixing
 language features only available in C# 15.0 or later.
 
