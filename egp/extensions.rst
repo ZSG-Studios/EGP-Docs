@@ -189,7 +189,8 @@ What must match
   debug package is for the editor and debug exports, the release package for
   release exports.
 * **.NET.** The managed assemblies (Friflo ECS, LiteNet, the Friflo-LiteNet
-  bridge) and all C# sources target ``net11.0``. Build with .NET SDK 11.0.101;
+  bridge) and all C# sources target ``net11.0``. Build with .NET SDK 11.0.101
+  or a later 11.0.1xx release;
   the runtime is 11.0.1 or a later 11.0 patch.
 * **SDK packages.** Build the project against the Godot SDK NuGet packages of
   the same release and platform as the editor.

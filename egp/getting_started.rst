@@ -2,7 +2,7 @@ Getting started with EGP
 ========================
 
 Use the matching workspace Godot 4.8 Mono editor/C# SDK, private .NET SDK
-11.0.101/runtime 11.0.1 and net11.0 packages with pinned xmake. Windows builds require the x64 Visual Studio tools/Windows SDK and
+11.0.101 or a later 11.0.1xx release (runtime 11.0.1 or a later 11.0 patch) and net11.0 packages with pinned xmake. Windows builds require the x64 Visual Studio tools/Windows SDK and
 Python/zstandard. CMake/Ninja are vendor-only backend tools. Windows x64 and
 Linux x86_64 use Vulkan and Forward+ only. Use an editor, SDK packages and addon
 package from the same build or release.
